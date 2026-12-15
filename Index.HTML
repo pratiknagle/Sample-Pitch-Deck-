@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Anonymous Sample 01 | Hospitality Investor Presentation</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#0a0a0c;
+    --ink-2:#131217;
+    --panel:#18171d;
+    --panel-2: rgba(255,255,255,0.025);
+    --gold:#c8a463;
+    --gold-soft:#e6d3a3;
+    --gold-dim: rgba(200,164,99,0.45);
+    --ivory:#f3efe4;
+    --ivory-dim:#b6b0a2;
+    --ivory-faint: rgba(243,239,228,0.55);
+    --hair: rgba(243,239,228,0.12);
+    --hair-strong: rgba(243,239,228,0.22);
+    --oxblood:#7d2431;
+    --header-h: 64px;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'Space Grotesk', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; scroll-snap-type:y mandatory; height:100%;}
+  body{
+    margin:0; background:var(--ink); color:var(--ivory); height:100%;
+    font-family:var(--font-body); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  /* ---------- shared type ---------- */
+  .kicker{
+    font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.32em;
+    text-transform:uppercase; color:var(--gold-soft); display:flex; align-items:center; gap:14px;
+    margin-bottom:18px;
+  }
+  .kicker::before{content:'';width:30px;height:1px;background:var(--gold);display:inline-block;flex:none;}
+  .h1{
+    font-family:var(--font-display); font-weight:500; letter-spacing:-0.01em;
+    font-size:clamp(1.9rem,3.8vw,3.5rem); line-height:1.1; color:var(--ivory); margin:0 0 18px;
+    max-width:18ch;
+  }
+  .h1 em{font-style:italic; font-weight:400; color:var(--gold-soft);}
+  .h2{
+    font-family:var(--font-display); font-weight:500; font-size:clamp(1.5rem,2.4vw,2.1rem);
+    color:var(--ivory); margin:0 0 14px; letter-spacing:-0.01em;
+  }
+  .lede{
+    font-size:clamp(0.98rem,1.15vw,1.12rem); color:var(--ivory-dim); line-height:1.65;
+    max-width:620px; font-weight:400;
+  }
+  .lede + .lede{margin-top:14px;}
+  .eyebrow-label{font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--ivory-faint);}
+  .tag-line{font-family:var(--font-display); font-style:italic; color:var(--gold-soft); font-size:clamp(1.1rem,1.6vw,1.4rem);}
+
+  /* ---------- premium header ribbon ---------- */
+  .deck-header{
+    position:fixed; top:0; left:0; right:0; height:var(--header-h); z-index:80;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 clamp(20px,4vw,48px);
+    background:linear-gradient(180deg, rgba(9,9,11,0.94), rgba(9,9,11,0.78));
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--hair);
+  }
+  .deck-header .brand-group{display:flex; align-items:center; gap:13px; min-width:0;}
+  .deck-header .brand-badge{width:28px; height:28px; flex:none;}
+  .deck-header .brand-badge .badge-num{font-size:12px;}
+  .deck-header .brand-word{font-family:var(--font-display); font-size:0.82rem; letter-spacing:0.15em; color:var(--ivory); text-transform:uppercase; white-space:nowrap;}
+  .deck-header .brand-word span{color:var(--gold-soft); font-style:italic; letter-spacing:0.02em; text-transform:none; margin-left:10px; font-size:0.95em;}
+  .deck-header .status-group{display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.08em; color:var(--ivory-faint); text-transform:uppercase; white-space:nowrap;}
+  .deck-header .status-group b{color:var(--gold-soft); font-weight:600;}
+  .deck-header .status-sep{width:14px; height:1px; background:var(--hair-strong); display:inline-block;}
+  .progress-track{position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent;}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--gold-soft)); transition:width .25s linear;}
+
+  /* ---------- deck / slide shell ---------- */
+  .deck{position:relative;}
+  .slide{
+    height:100vh; width:100%; position:relative;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:calc(var(--header-h) + clamp(30px,6vw,64px)) clamp(26px,6.5vw,110px) clamp(48px,6vw,84px);
+    border-bottom:1px solid var(--hair);
+    scroll-snap-align:start; scroll-snap-stop:always;
+    overflow:hidden;
+  }
+  .slide-inner{position:relative; z-index:2; width:100%; max-height:100%; overflow-y:auto; scrollbar-width:none;}
+  .slide-inner::-webkit-scrollbar{display:none;}
+
+  /* full-bleed background photo */
+  .bg-photo{position:absolute; inset:0; z-index:0;}
+  .bg-photo img{width:100%; height:100%; object-fit:cover; filter:saturate(0.85) contrast(1.05) brightness(0.92);}
+  .bg-photo .veil{position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,12,.55) 0%, rgba(10,10,12,.82) 62%, var(--ink) 100%);}
+  .bg-photo .veil.side{background:linear-gradient(100deg, var(--ink) 0%, rgba(10,10,12,.78) 34%, rgba(10,10,12,.35) 62%, rgba(10,10,12,.15) 100%);}
+
+  /* two column layout */
+  .grid-2{display:grid; grid-template-columns:1.08fr 0.92fr; gap:clamp(32px,5vw,76px); align-items:center;}
+  .grid-2.reverse{grid-template-columns:0.92fr 1.08fr;}
+  .grid-2.reverse .col-media{order:2;}
+  .grid-2.reverse .col-text{order:1;}
+  .grid-2.top{align-items:start;}
+
+  .frame{position:relative; border:1px solid var(--gold-dim); padding:8px; background:var(--ink);}
+  .frame .ph{position:relative; overflow:hidden; aspect-ratio:5/4; max-height:78vh;}
+  .frame.wide .ph{aspect-ratio:16/11; max-height:74vh;}
+  #s8 .frame .ph{max-height:400px;}
+  .frame img{width:100%; height:100%; object-fit:cover; filter:saturate(0.88) contrast(1.05);}
+  .frame-cap{margin-top:12px; font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--ivory-faint);}
+
+  /* watch bezel badge — signature motif */
+  .badge{position:absolute; top:clamp(76px,9vw,96px); right:clamp(26px,5vw,58px); width:52px; height:52px; z-index:3; opacity:0.9;}
+  .badge svg{width:100%; height:100%;}
+  .badge-ring{fill:none; stroke:var(--gold-dim); stroke-width:1;}
+  .badge-tick{stroke:var(--gold-dim); stroke-width:1;}
+  .badge-num{font-family:var(--font-mono); font-size:15px; font-weight:600; fill:var(--gold-soft); text-anchor:middle;}
+
+  /* s8 — stretch media column so the image frame matches the ledger's height */
+  #s8 .grid-2.top{align-items:stretch;}
+  #s8 .col-media{display:flex; flex-direction:column;}
+  #s8 .frame{flex:1; display:flex; flex-direction:column; min-height:0;}
+  #s8 .frame .ph{flex:1; max-height:none; aspect-ratio:auto;}
+
+  /* lists — marker is a drawn gold square, never a text dash */
+  .dashlist{list-style:none; margin:0; padding:0;}
+  .dashlist li{padding:13px 0; border-bottom:1px solid var(--hair); padding-left:22px; position:relative; color:var(--ivory); font-size:0.98rem;}
+  .dashlist li::before{content:''; position:absolute; left:0; top:10px; width:6px; height:6px; background:var(--gold);}
+  .dashlist li b{color:var(--ivory); font-weight:600;}
+  .dashlist li span{color:var(--ivory-dim); display:block; font-size:0.87rem; margin-top:2px;}
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:9px; margin-top:6px;}
+  .chip{border:1px solid var(--hair-strong); padding:8px 15px; font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.05em; color:var(--ivory-dim); text-transform:uppercase;}
+
+  .feature-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:6px;}
+  .feature-grid .cell{background:var(--ink); padding:16px 18px;}
+  .feature-grid .cell b{display:block; color:var(--ivory); font-size:0.94rem; margin-bottom:3px;}
+  .feature-grid .cell span{color:var(--ivory-dim); font-size:0.82rem;}
+
+  /* three column cards (competitive landscape) */
+  .tri{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:8px;}
+  .tri .card{background:var(--ink); padding:clamp(18px,2vw,26px) clamp(18px,1.8vw,22px);}
+  .tri .card.highlight{background:linear-gradient(180deg, rgba(200,164,99,0.08), rgba(200,164,99,0.015)); }
+  .tri .card h3{font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.09em; font-size:0.7rem; color:var(--gold-soft); margin:0 0 13px;}
+  .tri .card ul{list-style:none; margin:0; padding:0;}
+  .tri .card li{font-size:0.86rem; color:var(--ivory-dim); padding:7px 0; border-top:1px solid var(--hair);}
+  .tri .card li:first-child{border-top:none;}
+  .tri .card p{font-size:0.88rem; color:var(--ivory-dim); line-height:1.55; margin:0;}
+  .tri .card .accent{color:var(--gold-soft); font-style:italic; font-family:var(--font-display); font-size:0.98rem; line-height:1.45;}
+  .tri .card .chip-row{margin-top:14px;}
+  .tri .card .chip{padding:6px 11px; font-size:0.64rem;}
+
+  /* kpi grid — financial snapshot */
+  .kpi-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:22px;}
+  .pl-table{width:100%; border-collapse:collapse; margin-top:22px; font-family:var(--font-mono);}
+  .pl-table th, .pl-table td{padding:11px 12px; text-align:right; border-bottom:1px solid var(--hair); font-size:0.8rem; white-space:nowrap;}
+  .pl-table th:first-child, .pl-table td:first-child{text-align:left; font-family:var(--font-body); font-size:0.84rem; white-space:normal;}
+  .pl-table thead th{color:var(--gold-soft); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; font-size:0.66rem; border-bottom:1px solid var(--hair-strong); padding-bottom:10px;}
+  .pl-table thead th:first-child{color:var(--ivory-faint); font-family:var(--font-mono); letter-spacing:0.04em;}
+  .pl-table tbody td:first-child{color:var(--ivory-dim);}
+  .pl-table tbody td{color:var(--ivory);}
+  .pl-table tbody tr:last-child td{border-bottom:none;}
+  .pl-table tr.highlight td{color:var(--gold-soft);}
+  .pl-table tr.highlight td:first-child{color:var(--gold-soft); font-weight:600;}
+  .val-compare{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:22px;}
+  .val-compare .vcard{background:var(--ink); padding:20px 22px;}
+  .val-compare .vcard h4{font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.08em; font-size:0.7rem; color:var(--gold-soft); margin:0 0 14px;}
+  .val-compare .vcard .vrow{display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-top:1px solid var(--hair); font-size:0.85rem; color:var(--ivory-dim);}
+  .val-compare .vcard .vrow:first-of-type{border-top:none;}
+  .val-compare .vcard .vrow b{color:var(--ivory); font-family:var(--font-mono); font-weight:600;}
+  .kpi{background:var(--ink); padding:16px 15px; min-height:92px; display:flex; flex-direction:column; justify-content:space-between;}
+  .kpi .value{font-family:var(--font-mono); font-size:clamp(1.02rem,1.3vw,1.28rem); color:var(--gold-soft); letter-spacing:0.01em;}
+  .kpi .label{margin-top:7px; font-size:0.63rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ivory-dim); line-height:1.3;}
+  .note{border-left:2px solid var(--gold); padding:4px 0 4px 18px; margin-top:20px; max-width:780px;}
+  .note p{font-family:var(--font-display); font-style:italic; color:var(--ivory-dim); font-size:0.92rem; line-height:1.55; margin:0;}
+
+  /* ---------- competitor comparison cards (3-up) ---------- */
+  .compare-tri{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:10px;}
+  .compare-tri .ccard{background:var(--ink); padding:clamp(16px,1.8vw,22px) clamp(16px,1.6vw,20px); display:flex; flex-direction:column;}
+  .compare-tri .ccard.highlight{background:linear-gradient(180deg, rgba(200,164,99,0.09), rgba(200,164,99,0.015));}
+  .compare-tri .ccard h3{font-family:var(--font-display); font-weight:500; font-style:italic; color:var(--gold-soft); font-size:clamp(0.95rem,1.1vw,1.08rem); margin:0 0 3px; line-height:1.25;}
+  .compare-tri .ccard .csub{font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ivory-faint); margin:0 0 12px;}
+  .compare-tri .crow{padding:9px 0; border-top:1px solid var(--hair);}
+  .compare-tri .crow:first-of-type{border-top:none;}
+  .compare-tri .clabel{font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.09em; text-transform:uppercase; color:var(--ivory-faint); margin-bottom:4px;}
+  .compare-tri .cval{font-size:0.82rem; color:var(--ivory-dim); line-height:1.42;}
+  .compare-tri .ccard.highlight .cval{color:var(--ivory);}
+  .compare-tri .cval.muted{color:var(--ivory-faint); font-style:italic;}
+  .compare-foot{font-family:var(--font-body); font-size:0.66rem; color:var(--ivory-faint); line-height:1.55; margin-top:12px; max-width:900px;}
+
+  /* ---------- India white-space takeaway panel ---------- */
+  .takeaway-panel{border-left:2px solid var(--gold); background:linear-gradient(90deg, rgba(200,164,99,0.09), rgba(200,164,99,0.01) 60%); padding:16px 22px; margin-top:20px; max-width:920px;}
+  .takeaway-panel .tag-line{margin:2px 0 8px; display:block;}
+  .takeaway-panel p.lede{max-width:900px; margin:0;}
+
+  /* pillar list — investment thesis */
+  .pillar-panel{border:1px solid var(--hair-strong); background:var(--panel-2); padding:clamp(16px,2vw,26px);}
+  .pillar{display:flex; gap:16px; padding:14px 0; border-top:1px solid var(--hair); align-items:flex-start;}
+  .pillar:first-child{border-top:none; padding-top:0;}
+  .pillar .pnum{font-family:var(--font-display); font-style:italic; font-weight:500; font-size:1.4rem; color:var(--gold-soft); flex:none; width:36px; line-height:1;}
+  .pillar .ptext b{display:block; color:var(--ivory); font-size:0.94rem; margin-bottom:3px; font-weight:600;}
+  .pillar .ptext span{color:var(--ivory-dim); font-size:0.82rem; line-height:1.5;}
+
+  /* ledger — business model, two column for a compact fit */
+  .ledger{margin-top:4px; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(5,auto); column-gap:26px;}
+  .ledger-row{display:flex; align-items:baseline; gap:12px; padding:10px 0; border-bottom:1px solid var(--hair);}
+  .ledger-row .lnum{font-family:var(--font-mono); font-size:0.66rem; color:var(--gold-soft); letter-spacing:0.05em; flex:none; width:18px;}
+  .ledger-row .ltext{flex:1; min-width:0;}
+  .ledger-row .ltext b{color:var(--ivory); font-weight:600; font-size:0.88rem;}
+  .ledger-row .ltext span{color:var(--ivory-dim); font-size:0.76rem; display:block; margin-top:1px;}
+
+  /* timeline (launch strategy) */
+  .phase-row{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:24px;}
+  .phase{background:var(--ink); padding:20px 20px;}
+  .phase .ph-num{font-family:var(--font-mono); color:var(--gold); font-size:0.68rem; letter-spacing:0.13em; text-transform:uppercase;}
+  .phase h3{font-family:var(--font-display); font-size:1.08rem; font-weight:500; margin:8px 0 11px; color:var(--ivory);}
+  .phase ul{margin:0; padding:0; list-style:none;}
+  .phase li{font-size:0.8rem; color:var(--ivory-dim); padding:6px 0; border-top:1px solid var(--hair); line-height:1.4;}
+  .phase li:first-child{border-top:none;}
+
+  /* roadmap (growth) */
+  .roadmap{display:flex; flex-wrap:wrap; gap:0; margin-top:26px; align-items:stretch;}
+  .rstep{flex:1 1 200px; border-top:2px solid var(--gold-dim); padding:16px 20px 0; position:relative; min-width:170px;}
+  .rstep .rnum{font-family:var(--font-mono); font-size:0.68rem; color:var(--gold-soft); letter-spacing:0.1em;}
+  .rstep h4{font-family:var(--font-display); font-size:1.02rem; font-weight:500; margin:7px 0 5px; color:var(--ivory);}
+  .rstep p{font-size:0.82rem; color:var(--ivory-dim); margin:0; line-height:1.45;}
+
+  /* closing */
+  .closing-cta{margin-top:32px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;}
+  .btn-line{font-family:var(--font-mono); font-size:0.76rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--ink); background:var(--gold); padding:14px 28px; display:inline-block;}
+
+  /* cover */
+  .cover-mark{font-family:var(--font-display); font-weight:500; letter-spacing:0.01em; font-size:clamp(2.3rem,6.4vw,5.6rem); line-height:1; color:var(--ivory); margin:0;}
+  .cover-mark .thin{font-weight:300; display:block; font-size:0.34em; letter-spacing:0.46em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:16px;}
+  .cover-sub{margin-top:22px; font-family:var(--font-display); font-style:italic; font-size:clamp(1.1rem,1.8vw,1.55rem); color:var(--gold-soft);}
+  .cover-meta{margin-top:42px; display:flex; gap:30px; flex-wrap:wrap; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--ivory-faint);}
+  .cover-meta span{padding-left:16px; border-left:1px solid var(--hair-strong);}
+  .cover-meta span:first-child{padding-left:0; border-left:none;}
+
+  /* decorative motif */
+  .decorative-bg{
+    position:absolute; pointer-events:none; z-index:1;
+    background-image:radial-gradient(ellipse at center, transparent 50%, rgba(200,164,99,.16) 51%, transparent 53%);
+    background-size:cover; background-position:center;
+    opacity:0.15; filter:grayscale(12%) brightness(1.03) contrast(1.02);
+    -webkit-mask-image:radial-gradient(ellipse 62% 62% at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 78%);
+    mask-image:radial-gradient(ellipse 62% 62% at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 78%);
+  }
+
+  /* side nav dots */
+  .side-nav{position:fixed; right:clamp(14px,2.6vw,30px); top:calc(50% + var(--header-h)/2); transform:translateY(-50%); z-index:70; display:flex; flex-direction:column; gap:10px;}
+  .side-nav button{width:6px; height:6px; border-radius:50%; border:1px solid var(--gold-dim); background:transparent; padding:0; cursor:pointer; transition:background .25s, transform .25s;}
+  .side-nav button.active{background:var(--gold); transform:scale(1.4);}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;} }
+
+  /* responsive */
+  @media (max-width:900px){
+    .grid-2, .grid-2.reverse{grid-template-columns:1fr;}
+    .grid-2.reverse .col-media{order:1;}
+    .grid-2.reverse .col-text{order:2;}
+    .tri{grid-template-columns:1fr;}
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .phase-row{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:1fr;}
+    .ledger{grid-template-columns:1fr; grid-auto-flow:row; grid-template-rows:none;}
+    .side-nav{display:none;}
+    .roadmap{flex-direction:column;}
+    .rstep{border-top:none; border-left:2px solid var(--gold-dim); padding:6px 0 18px 18px;}
+    .slide{height:auto; min-height:100vh;}
+    .deck-header .status-group{display:none;}
+  }
+
+  /* =========================================================================
+     DYNAMIC THEME — everything below is scoped under html[data-theme="dynamic"]
+     or is a purely additive, off-by-default element. Nothing here changes the
+     original theme's appearance when data-theme is "classic" (the default).
+     ========================================================================= */
+
+  /* smooth crossfade whenever the theme attribute changes — applies in both
+     directions, but produces zero visual difference while colors are unchanged */
+  body, .slide, .frame, .kpi, .val-compare .vcard, .compare-tri .ccard, .phase,
+  .feature-grid .cell, .rstep, .chip, .pl-table, .pl-table td, .deck-header,
+  .badge-ring, .badge-tick, .cover-mark, .h1, .lede, .ledger-row, .pillar-panel,
+  .note, .btn-line, .kicker::before, .side-nav button, .tri .card {
+    transition: background-color .55s ease, color .5s ease, border-color .5s ease,
+                box-shadow .55s ease, transform .35s ease, opacity .45s ease;
+  }
+
+  html[data-theme="dynamic"]{
+    --ink:#05070a;
+    --ink-2:#0c1016;
+    --panel:#11151c;
+    --panel-2: rgba(255,255,255,0.035);
+    --gold:#d8ab5f;
+    --gold-soft:#f4dfa8;
+    --gold-dim: rgba(216,171,95,0.55);
+    --ivory:#f6f2e7;
+    --ivory-dim:#c1c4cb;
+    --ivory-faint: rgba(246,242,231,0.52);
+    --hair: rgba(246,242,231,0.10);
+    --hair-strong: rgba(246,242,231,0.24);
+    --dyn-accent:#3fd6ac;
+    --dyn-glow-gold: rgba(216,171,95,0.38);
+    --dyn-glow-emerald: rgba(63,214,172,0.30);
+  }
+
+  /* ambient aura behind the whole deck */
+  html[data-theme="dynamic"] body{
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(216,171,95,0.07), transparent 60%),
+      radial-gradient(ellipse 55% 35% at 85% 100%, rgba(63,214,172,0.05), transparent 60%),
+      var(--ink);
+  }
+
+  /* header + progress */
+  html[data-theme="dynamic"] .deck-header{ box-shadow: 0 1px 0 var(--dyn-glow-gold); }
+  html[data-theme="dynamic"] .progress-fill{ background: linear-gradient(90deg, var(--gold), var(--dyn-accent)); box-shadow: 0 0 14px var(--dyn-glow-gold); }
+  html[data-theme="dynamic"] .kicker::before{ background: linear-gradient(90deg, var(--gold), var(--dyn-accent)); width:38px; }
+
+  /* nav dots get a soft glow + gentle idle pulse on the active one */
+  html[data-theme="dynamic"] .side-nav button.active{ box-shadow: 0 0 0 4px var(--dyn-glow-gold); animation: dynDotPulse 2.6s ease-in-out infinite; }
+  @keyframes dynDotPulse{ 0%,100%{ box-shadow:0 0 0 3px var(--dyn-glow-gold);} 50%{ box-shadow:0 0 0 7px rgba(216,171,95,0.12);} }
+
+  /* image frames — lift, zoom, glow on hover */
+  html[data-theme="dynamic"] .frame{ overflow:hidden; }
+  html[data-theme="dynamic"] .frame:hover{ transform: translateY(-5px); border-color: var(--gold-soft); box-shadow: 0 24px 60px -24px var(--dyn-glow-gold); }
+  html[data-theme="dynamic"] .frame .ph img{ transition: transform .6s ease, filter .6s ease; }
+  html[data-theme="dynamic"] .frame:hover .ph img{ transform: scale(1.045); filter: saturate(1.05) contrast(1.08); }
+  html[data-theme="dynamic"] .bg-photo img{ transition: transform 1.2s ease; }
+
+  /* glass-panel treatment for grid cards */
+  html[data-theme="dynamic"] .kpi, html[data-theme="dynamic"] .val-compare .vcard,
+  html[data-theme="dynamic"] .compare-tri .ccard, html[data-theme="dynamic"] .phase,
+  html[data-theme="dynamic"] .feature-grid .cell, html[data-theme="dynamic"] .tri .card{
+    background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0.006));
+    position:relative;
+  }
+  html[data-theme="dynamic"] .kpi:hover, html[data-theme="dynamic"] .val-compare .vcard:hover,
+  html[data-theme="dynamic"] .compare-tri .ccard:hover, html[data-theme="dynamic"] .phase:hover{
+    transform: translateY(-3px);
+    box-shadow: inset 0 0 0 1px var(--dyn-glow-gold), 0 14px 40px -20px var(--dyn-glow-gold);
+  }
+  html[data-theme="dynamic"] .compare-tri .ccard.highlight:hover{
+    box-shadow: inset 0 0 0 1px var(--dyn-glow-emerald), 0 14px 40px -20px var(--dyn-glow-emerald);
+  }
+
+  html[data-theme="dynamic"] .chip{ transition: border-color .35s ease, color .35s ease, box-shadow .35s ease; }
+  html[data-theme="dynamic"] .chip:hover{ border-color: var(--gold); color: var(--gold-soft); box-shadow: 0 0 0 1px var(--dyn-glow-gold) inset; }
+
+  html[data-theme="dynamic"] .btn-line{ background: linear-gradient(90deg, var(--gold), var(--gold-soft)); box-shadow: 0 10px 30px -10px var(--dyn-glow-gold); }
+  html[data-theme="dynamic"] .closing-cta .btn-line:hover{ transform: translateY(-2px); }
+
+  html[data-theme="dynamic"] .pl-table tr.highlight td{ text-shadow: 0 0 18px var(--dyn-glow-gold); }
+  html[data-theme="dynamic"] .pl-table tbody tr:hover td{ background: rgba(216,171,95,0.045); }
+
+  /* cursor spotlight */
+  #dynCursorGlow{
+    position:fixed; top:0; left:0; width:460px; height:460px; border-radius:50%;
+    pointer-events:none; z-index:6; opacity:0; transform:translate(-50%,-50%);
+    background: radial-gradient(circle, var(--dyn-glow-gold), transparent 70%);
+    transition: opacity .5s ease; mix-blend-mode: screen; will-change: transform;
+  }
+  html[data-theme="dynamic"] #dynCursorGlow.active{ opacity:0.55; }
+
+  /* ---------- theme toggle switch (cover slide only) ---------- */
+  .theme-toggle{
+    position:absolute; top:calc(var(--header-h) + 16px); left:clamp(26px,6.5vw,110px); z-index:6;
+    display:flex; align-items:center; gap:6px;
+    padding:4px 9px 4px 10px; border-radius:14px;
+    background:rgba(9,9,11,0.6); border:1px solid var(--hair-strong);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 8px 20px -12px rgba(0,0,0,0.6);
+    font-family:var(--font-mono); font-size:0.56rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ivory-faint);
+  }
+  .theme-toggle .tt-label{ transition: color .3s ease, opacity .3s ease; opacity:0.6; }
+  .theme-toggle .tt-label.on{ color:var(--gold-soft); opacity:1; }
+  .theme-toggle .tt-switch{
+    position:relative; width:30px; height:16px; border-radius:16px;
+    border:1px solid var(--hair-strong); background:var(--panel);
+    cursor:pointer; padding:0; flex:none;
+    transition: border-color .4s ease, background-color .4s ease;
+  }
+  .theme-toggle .tt-switch .tt-knob{
+    position:absolute; top:2px; left:2px; width:11px; height:11px; border-radius:50%;
+    background: var(--gold); transition: transform .4s cubic-bezier(.65,.05,.36,1), background-color .4s ease;
+  }
+  html[data-theme="dynamic"] .theme-toggle .tt-switch{ border-color:var(--gold); }
+  html[data-theme="dynamic"] .theme-toggle .tt-switch .tt-knob{ transform: translateX(14px); background: linear-gradient(135deg, var(--gold), var(--dyn-accent)); box-shadow:0 0 8px var(--dyn-glow-gold); }
+  .theme-toggle .tt-switch:focus-visible{ outline:1px solid var(--gold-soft); outline-offset:2px; }
+  @media (max-width:900px){
+    .theme-toggle{ top:calc(var(--header-h) + 10px); left:22px; }
+  }
+
+  /* count-up numbers (JS toggles this class once animated so it doesn't re-trigger) */
+  .count-target{ font-variant-numeric: tabular-nums; }
+
+  /* ---------- interactive P&L chart (slide 12) ---------- */
+  .dyn-chart-wrap{ display:none; margin-top:26px; }
+  html[data-theme="dynamic"] .dyn-chart-wrap{ display:block; }
+  .dyn-chart-wrap .dyn-chart-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:10px; }
+  .dyn-chart-wrap .dyn-chart-title{ font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.13em; text-transform:uppercase; color:var(--ivory-faint); }
+  .dyn-chart-legend{ display:flex; gap:16px; font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ivory-dim); }
+  .dyn-chart-legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .dyn-chart-legend i{ width:9px; height:9px; display:inline-block; border-radius:2px; }
+  #plChart{ width:100%; height:auto; overflow:visible; }
+  #plChart .bar{ fill: var(--gold-dim); transition: fill .3s ease; }
+  #plChart .bar:hover{ fill: var(--gold); }
+  #plChart .bar-label{ fill: var(--ivory-faint); font-family:var(--font-mono); font-size:9px; }
+  #plChart .axis-label{ fill: var(--ivory-faint); font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.04em; }
+  #plChart .line-ebitda{ fill:none; stroke:var(--dyn-accent); stroke-width:1.6; }
+  #plChart .line-pat{ fill:none; stroke:var(--gold-soft); stroke-width:1.6; stroke-dasharray:3 3; }
+  #plChart .dot{ transition: r .2s ease; cursor:pointer; }
+  #plChart .dot:hover{ r:5; }
+  .dyn-tooltip{
+    position:fixed; pointer-events:none; z-index:200; background:rgba(10,10,12,0.96); border:1px solid var(--gold-dim);
+    padding:9px 12px; font-family:var(--font-mono); font-size:0.68rem; color:var(--ivory); line-height:1.6;
+    opacity:0; transform:translate(-50%,-115%); transition:opacity .18s ease; white-space:nowrap;
+  }
+  .dyn-tooltip.show{ opacity:1; }
+  .dyn-tooltip b{ color:var(--gold-soft); }
+
+  /* ---------- interactive valuation calculator (slide 13) ---------- */
+  .dyn-calc{ display:none; }
+  html[data-theme="dynamic"] .dyn-calc{
+    display:block; margin-top:28px; max-width:620px; border:1px solid var(--hair-strong);
+    background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.008));
+    padding:clamp(18px,2.2vw,26px);
+  }
+  .dyn-calc .dc-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:12px; flex-wrap:wrap; }
+  .dyn-calc .dc-title{ font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.11em; text-transform:uppercase; color:var(--gold-soft); }
+  .dyn-calc .dc-reset{ font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ivory-faint); background:none; border:1px solid var(--hair-strong); padding:5px 10px; cursor:pointer; transition:border-color .3s, color .3s; }
+  .dyn-calc .dc-reset:hover{ border-color:var(--gold); color:var(--gold-soft); }
+  .dyn-calc .dc-row{ margin-bottom:16px; }
+  .dyn-calc .dc-row label{ display:flex; justify-content:space-between; font-size:0.82rem; color:var(--ivory-dim); margin-bottom:9px; }
+  .dyn-calc .dc-row label b{ color:var(--gold-soft); font-family:var(--font-mono); font-weight:600; }
+  .dyn-calc input[type="range"]{
+    -webkit-appearance:none; appearance:none; width:100%; height:2px; background:var(--hair-strong); outline:none; cursor:pointer;
+  }
+  .dyn-calc input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:var(--gold);
+    box-shadow:0 0 0 4px var(--dyn-glow-gold); cursor:pointer; transition:box-shadow .2s ease;
+  }
+  .dyn-calc input[type="range"]::-webkit-slider-thumb:hover{ box-shadow:0 0 0 6px var(--dyn-glow-gold); }
+  .dyn-calc input[type="range"]::-moz-range-thumb{
+    width:15px; height:15px; border-radius:50%; background:var(--gold); border:none; box-shadow:0 0 0 4px var(--dyn-glow-gold); cursor:pointer;
+  }
+  .dyn-calc .dc-outputs{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:18px; }
+  .dyn-calc .dc-out{ background:var(--ink); padding:14px 16px; }
+  .dyn-calc .dc-out .dc-out-label{ font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ivory-faint); margin-bottom:6px; }
+  .dyn-calc .dc-out .dc-out-value{ font-family:var(--font-mono); font-size:1.15rem; color:var(--gold-soft); }
+  .dyn-calc .dc-foot{ margin-top:14px; font-size:0.72rem; color:var(--ivory-faint); line-height:1.55; font-style:italic; }
+
+  @media (prefers-reduced-motion:reduce){
+    html[data-theme="dynamic"] .frame:hover{ transform:none; }
+    #dynCursorGlow{ display:none; }
+  }
+</style>
+</head>
+<body>
+<svg height="0" style="position:absolute" width="0">
+<defs>
+<g id="bezel">
+<circle class="badge-ring" cx="32" cy="32" r="20"></circle>
+<line class="badge-tick" x1="32.0" x2="32.0" y1="9.0" y2="3.0"></line>
+<line class="badge-tick" x1="43.5" x2="46.5" y1="12.1" y2="6.9"></line>
+<line class="badge-tick" x1="51.9" x2="57.1" y1="20.5" y2="17.5"></line>
+<line class="badge-tick" x1="55.0" x2="61.0" y1="32.0" y2="32.0"></line>
+<line class="badge-tick" x1="51.9" x2="57.1" y1="43.5" y2="46.5"></line>
+<line class="badge-tick" x1="43.5" x2="46.5" y1="51.9" y2="57.1"></line>
+<line class="badge-tick" x1="32.0" x2="32.0" y1="55.0" y2="61.0"></line>
+<line class="badge-tick" x1="20.5" x2="17.5" y1="51.9" y2="57.1"></line>
+<line class="badge-tick" x1="12.1" x2="6.9" y1="43.5" y2="46.5"></line>
+<line class="badge-tick" x1="9.0" x2="3.0" y1="32.0" y2="32.0"></line>
+<line class="badge-tick" x1="12.1" x2="6.9" y1="20.5" y2="17.5"></line>
+<line class="badge-tick" x1="20.5" x2="17.5" y1="12.1" y2="6.9"></line>
+</g>
+</defs>
+</svg>
+<header class="deck-header">
+<div class="brand-group">
+<svg class="brand-badge" viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">S</text></svg>
+<span class="brand-word">SAMPLE BRAND<span>Café</span></span>
+</div>
+<div class="status-group">
+<span><b id="headerNum">01</b> / 15</span>
+<span class="status-sep"></span>
+<span id="headerTitle">Cover</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+<nav aria-label="Slide navigation" class="side-nav" id="sideNav"></nav>
+<div id="dynCursorGlow"></div>
+<div class="dyn-tooltip" id="dynTooltip"></div>
+<div class="deck" id="deck">
+<section class="slide" data-title="Cover" id="s1">
+<div class="bg-photo"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/5490921/pexels-photo-5490921.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" style="object-position:center 34%;"/><div class="veil"></div></div>
+<div aria-label="Theme switcher" class="theme-toggle" role="group">
+<span class="tt-label on" id="ttLabelClassic">Classic</span>
+<button aria-checked="false" aria-label="Toggle dynamic theme" class="tt-switch" id="themeSwitch" role="switch" type="button">
+<span class="tt-knob"></span>
+</button>
+<span class="tt-label" id="ttLabelDynamic">Dynamic</span>
+</div>
+<div class="slide-inner">
+<p class="cover-mark"><span class="thin">Investor Presentation</span>SAMPLE BRAND<br/>CAFÉ</p>
+<p class="cover-sub">"An Experience Beyond the Ordinary."</p>
+<p class="lede" style="margin-top:22px;">An illustrative premium hospitality concept, built around an established lifestyle positioning.</p>
+<div class="cover-meta">
+<span>Brand Heritage</span>
+<span>Hospitality Concept</span>
+<span>ANONYMOUS SAMPLE · FICTIONAL DATA</span>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Investment Thesis" id="s2">
+<div class="decorative-bg" style="width:640px;height:360px;bottom:-110px;left:-130px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">02</text></svg></div>
+<div class="slide-inner reveal grid-2">
+<div class="col-text">
+<p class="kicker">Investment Thesis</p>
+<h1 class="h1">An established luxury brand, built for <em>recurring</em> visits.</h1>
+<p class="lede">The concept translates premium lifestyle positioning into a recurring hospitality experience. The opportunity is to extend an established customer proposition into a format guests can visit frequently.</p>
+</div>
+<div class="col-media">
+<div class="pillar-panel">
+<div class="pillar">
+<span class="pnum">01</span>
+<div class="ptext"><b>An established brand</b><span>Built on a recognised premium lifestyle business, not a concept starting from zero.</span></div>
+</div>
+<div class="pillar">
+<span class="pnum">02</span>
+<div class="ptext"><b>First to market</b><span>Illustrative differentiated premium hospitality positioning.</span></div>
+</div>
+<div class="pillar">
+<span class="pnum">03</span>
+<div class="ptext"><b>A recurring occasion</b><span>Shifts customer contact from an occasional purchase to a frequent visit.</span></div>
+</div>
+<div class="pillar">
+<span class="pnum">04</span>
+<div class="ptext"><b>Multiple revenue lines</b><span>F&amp;B, gifting, events, merchandise and licensing in one footprint.</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Market Opportunity" id="s3">
+<div class="decorative-bg" style="width:600px;height:337px;bottom:-100px; right:-120px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">03</text></svg></div>
+<div class="slide-inner reveal grid-2">
+<div class="col-text">
+<p class="kicker">Market Opportunity</p>
+<h1 class="h1">Luxury is shifting from <em>ownership</em> to <em>experience</em>.</h1>
+<p class="lede">Luxury consumers increasingly value experiences, personalisation and privileged access. Premium coffee culture reflects the same shift toward ambience, service and social connection.</p>
+<p class="lede">International premium brands have moved into hospitality, demonstrating the potential for experience-led gastronomy.</p>
+<div class="chip-row">
+<span class="chip">Conventional coffee chains</span>
+<span class="chip">Premium independent cafés</span>
+<span class="chip">Luxury hotel dining</span>
+<span class="chip" style="border-color:var(--gold); color:var(--gold-soft);">The white space: luxury brand hospitality</span>
+</div>
+</div>
+<div class="col-media">
+<div class="frame wide"><div class="ph"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/20184687/pexels-photo-20184687.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" style="object-position:10% center;"/></div></div>
+<p class="frame-cap">The white space: design led, brand led hospitality</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="The Opportunity" id="s4">
+<div class="decorative-bg" style="width:560px;height:315px;bottom:-90px; left:-110px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">04</text></svg></div>
+<div class="slide-inner reveal grid-2">
+<div class="col-text">
+<p class="kicker">The Problem → The Opportunity</p>
+<h1 class="h1">Few places let you <em>live inside</em> a brand you love.</h1>
+<p class="lede">Affluent consumers have countless places to eat and shop, but relatively few environments where they can inhabit the universe of an international luxury brand at an accessible frequency and ticket size.</p>
+<p class="tag-line" style="margin-top:18px; display:block;">"From an occasional purchase to a recurring experience."</p>
+</div>
+<div class="col-media">
+<div class="frame wide"><div class="ph"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/20184687/pexels-photo-20184687.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" style="object-position:22% center;"/></div></div>
+<p class="frame-cap">A brand people can step inside, not just purchase</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="The Solution" id="s5">
+<div class="decorative-bg" style="width:640px;height:360px;bottom:-110px; right:-130px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">05</text></svg></div>
+<div class="slide-inner reveal grid-2 reverse">
+<div class="col-text">
+<p class="kicker">The Solution</p>
+<h1 class="h1">A hospitality extension of a premium lifestyle concept.</h1>
+<p class="lede">Not simply a branded coffee shop: premium positioning translated into hospitality. The format offers an accessible experience while retaining an exclusive atmosphere.</p>
+<div class="feature-grid">
+<div class="cell"><b>Premium coffee &amp; beverages</b><span>Specialty grade, precision crafted</span></div>
+<div class="cell"><b>Artisanal pâtisserie</b><span>Signature desserts, built for gifting</span></div>
+<div class="cell"><b>Contemporary all day dining</b><span>An elevated, thoughtfully designed menu</span></div>
+<div class="cell"><b>Art, design &amp; craftsmanship</b><span>Inspired by craftsmanship, luxury service</span></div>
+</div>
+</div>
+<div class="col-media">
+<div class="frame"><div class="ph"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/33033809/pexels-photo-33033809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"/></div></div>
+<p class="frame-cap">Culinary craftsmanship, presented with precision</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Brand Heritage" id="s6">
+<div class="decorative-bg" style="width:580px;height:326px;bottom:-95px; left:-115px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">06</text></svg></div>
+<div class="slide-inner reveal grid-2">
+<div class="col-text">
+<p class="kicker">Brand Heritage</p>
+<h1 class="h1">Built on a heritage of craftsmanship.</h1>
+<p class="lede">The heritage narrative connects design, quality and craftsmanship with a premium customer experience. The sample illustrates how a brand story can support positioning.</p>
+<div class="chip-row">
+<span class="chip">Craftsmanship</span><span class="chip">Innovation</span><span class="chip">Design</span>
+<span class="chip">Precision</span><span class="chip">Quality</span><span class="chip">Heritage</span><span class="chip">Exclusivity</span>
+</div>
+<p class="lede" style="margin-top:16px;">Existing retail presence: details of locations, affiliations and commercial relationships have been withheld.</p>
+</div>
+<div class="col-media">
+<div class="frame wide"><div class="ph"><img alt="Generic culinary craftsmanship stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/33033809/pexels-photo-33033809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"/></div></div>
+<p class="frame-cap">Craftsmanship as a foundation for brand positioning</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Premiumization Strategy" id="s7">
+<div class="decorative-bg" style="width:620px;height:348px;bottom:-105px; right:-125px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">07</text></svg></div>
+<div class="slide-inner reveal grid-2 reverse">
+<div class="col-text">
+<p class="kicker">Premiumization &amp; Design Strategy</p>
+<h1 class="h1">Interiors built on a distinctive design language.</h1>
+<p class="lede">Every surface supports a cohesive premium experience: a space built around a consistent visual language rather than simply carrying a logo.</p>
+<ul class="dashlist">
+<li><b>Architectural forms</b><span>A coherent silhouette carried into architecture and furniture</span></li>
+<li><b>Graphic accents</b><span>Distinctive geometric patterns as recurring visual motifs</span></li>
+<li><b>Colour &amp; precision</b><span>Bold accents against a disciplined material palette</span></li>
+<li><b>Shareable moments</b><span>Sculptural displays, crockery and packaging</span></li>
+</ul>
+</div>
+<div class="col-media">
+<div class="frame wide"><div class="ph"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/5490921/pexels-photo-5490921.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" style="object-position:30% center;"/></div></div>
+<p class="frame-cap">Illustrative premium interior design</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Business Model" id="s8">
+<div class="decorative-bg" style="width:560px;height:315px;bottom:-90px; left:-110px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">08</text></svg></div>
+<div class="slide-inner reveal">
+<p class="kicker">Business Model &amp; Revenue Streams</p>
+<h1 class="h1" style="max-width:26ch; margin-bottom:12px;">Nine revenue lines, one hospitality footprint.</h1>
+<div class="grid-2 top" style="margin-top:6px;">
+<div class="col-text">
+<p class="lede" style="margin-bottom:14px; max-width:100%;">Illustrative revenue categories demonstrate how a hospitality format can diversify income and develop customer relationships.</p>
+<div class="ledger">
+<div class="ledger-row"><span class="lnum">01</span><div class="ltext"><b>Food &amp; beverage</b><span>Daily, recurring revenue base</span></div></div>
+<div class="ledger-row"><span class="lnum">02</span><div class="ltext"><b>Desserts &amp; gifting</b><span>High margin, occasion led</span></div></div>
+<div class="ledger-row"><span class="lnum">03</span><div class="ltext"><b>Branded merchandise</b><span>Extends the brand beyond the table</span></div></div>
+<div class="ledger-row"><span class="lnum">04</span><div class="ltext"><b>Corporate &amp; private events</b><span>Higher ticket venue revenue</span></div></div>
+<div class="ledger-row"><span class="lnum">05</span><div class="ltext"><b>Customer community events</b><span>Deepens ties with premium clientele</span></div></div>
+<div class="ledger-row"><span class="lnum">06</span><div class="ltext"><b>VIP launches</b><span>Tied to new product collections</span></div></div>
+<div class="ledger-row"><span class="lnum">07</span><div class="ltext"><b>Brand collaborations</b><span>Moments shared with adjacent luxury names</span></div></div>
+<div class="ledger-row"><span class="lnum">08</span><div class="ltext"><b>Limited editions</b><span>Seasonal, collectible gifting drops</span></div></div>
+<div class="ledger-row"><span class="lnum">09</span><div class="ltext"><b>Future licensing</b><span>A template for future cities</span></div></div>
+</div>
+</div>
+<div class="col-media">
+<div class="frame"><div class="ph"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/33033809/pexels-photo-33033809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" style="object-position:center;"/></div></div>
+<p class="frame-cap">Gifting and pâtisserie extend the revenue base</p>
+<div class="note" style="margin-top:18px;"><p>Customer engagement can support loyalty and repeat visits. Specific commercial arrangements are withheld.</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Competitive Landscape" id="s9">
+<div class="decorative-bg" style="width:600px;height:337px;bottom:-100px; right:-120px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">09</text></svg></div>
+<div class="slide-inner reveal">
+<p class="kicker">Competitive Landscape</p>
+<h1 class="h1" style="max-width:30ch;">Global luxury brands are scaling hospitality. The market remains <em>largely untapped</em>.</h1>
+<div class="compare-tri">
+<div class="ccard">
+<h3>Peer A</h3>
+<p class="csub">Premium Café Format</p>
+<div class="crow"><div class="clabel">Global F&amp;B Footprint</div><div class="cval">Withheld</div></div>
+<div class="crow"><div class="clabel">Local Presence</div><div class="cval muted">Withheld</div></div>
+<div class="crow"><div class="clabel">Parent / Company Valuation</div><div class="cval">Withheld</div></div>
+<div class="crow"><div class="clabel">Competitive Positioning</div><div class="cval">Repeatable premium café format</div></div>
+</div>
+<div class="ccard">
+<h3>Peer B</h3>
+<p class="csub">Luxury Hospitality</p>
+<div class="crow"><div class="clabel">Global F&amp;B Footprint</div><div class="cval">Withheld</div></div>
+<div class="crow"><div class="clabel">Local Presence</div><div class="cval muted">Withheld</div></div>
+<div class="crow"><div class="clabel">Parent / Company Valuation</div><div class="cval">Withheld</div></div>
+<div class="crow"><div class="clabel">Competitive Positioning</div><div class="cval">Experiential dining integrated with lifestyle retail</div></div>
+</div>
+<div class="ccard highlight">
+<h3>Peer C</h3>
+<p class="csub">Lifestyle Dining</p>
+<div class="crow"><div class="clabel">Global F&amp;B Footprint</div><div class="cval">Withheld</div></div>
+<div class="crow"><div class="clabel">Local Presence</div><div class="cval">Withheld</div></div>
+<div class="crow"><div class="clabel">Parent / Company Valuation</div><div class="cval">Withheld</div></div>
+<div class="crow"><div class="clabel">Competitive Positioning</div><div class="cval">Established premium hospitality format</div></div>
+</div>
+</div>
+<p class="compare-foot">Peer identities, footprint and valuations withheld for confidentiality.</p><p class="compare-foot">Peer categories are illustrative, not a current market ranking.</p><div class="takeaway-panel"><span class="tag-line">Market opportunity</span><p class="lede">Premium experience-led cafés can occupy a differentiated market position. Specific competitor and geographic analysis has been withheld.</p></div></div>
+</section>
+<section class="slide" data-title="Target Customer" id="s10">
+<div class="bg-photo"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/33948766/pexels-photo-33948766.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920"/><div class="veil"></div></div>
+<div class="decorative-bg" style="width:580px;height:326px;bottom:-95px;left:-115px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">10</text></svg></div>
+<div class="slide-inner reveal" style="max-width:760px;">
+<p class="kicker">Target Customer &amp; Positioning</p>
+<h1 class="h1">Affluent, brand aware, already spending on luxury.</h1>
+<p class="lede"><b style="color:var(--ivory);">Primary customer:</b> affluent, HNI, UHNI and aspirational affluent urban consumers who are internationally travelled, value design and exclusivity, and already spend at premium restaurants, upscale malls and on premium lifestyle products.</p>
+<p class="lede" style="margin-top:14px;"><b style="color:var(--ivory);">Site logic:</b> catchments prioritise high retail density for luxury brands, affluent residential population, premium office density and international visitor footfall, rather than mass, city wide targeting.</p>
+</div>
+</section>
+<section class="slide" data-title="Launch Strategy" id="s11">
+<div class="decorative-bg" style="width:580px;height:326px;bottom:-95px; right:-115px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">11</text></svg></div>
+<div class="slide-inner reveal">
+<p class="kicker">Launch Strategy</p>
+<h1 class="h1" style="max-width:22ch;">A luxury brand launch, not a restaurant opening.</h1>
+<div class="phase-row">
+<div class="phase">
+<span class="ph-num">Phase One</span>
+<h3>Before Launch</h3>
+<ul>
+<li>Teaser &amp; design reveal content</li>
+<li>Craftsmanship and design storytelling</li>
+<li>PR with luxury &amp; business media</li>
+<li>Preview evenings, by invitation only</li>
+</ul>
+</div>
+<div class="phase">
+<span class="ph-num">Phase Two</span>
+<h3>The Grand Launch</h3>
+<ul>
+<li>Invited customers and VIP guests</li>
+<li>UHNI / HNI guests</li>
+<li>Luxury media editors</li>
+<li>Exclusivity preserved throughout</li>
+</ul>
+</div>
+<div class="phase">
+<span class="ph-num">Phase Three</span>
+<h3>Always On</h3>
+<ul>
+<li>Social media storytelling &amp; CRM</li>
+<li>Customer events, brunches, high tea</li>
+<li>Chef &amp; art collaborations</li>
+<li>Festival &amp; gifting calendars</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Financial Snapshot" id="s12">
+<div class="decorative-bg" style="width:620px;height:348px;bottom:-105px; left:-125px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">12</text></svg></div>
+<div class="slide-inner reveal">
+<p class="kicker">Financial Snapshot: Profit &amp; Loss</p>
+<h1 class="h1" style="max-width:26ch;">Illustrative profitability and revenue growth over five years.</h1>
+<p class="lede">Fictional five-year profit and loss summary for a sample hospitality rollout.</p>
+<table class="pl-table">
+<thead>
+<tr><th>$ in Millions</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th></tr>
+</thead>
+<tbody>
+<tr><td>Cafés</td><td>2</td><td>3</td><td>5</td><td>6</td><td>8</td></tr>
+<tr class="highlight"><td>Revenue</td><td>$1.60M</td><td>$2.40M</td><td>$4.00M</td><td>$5.20M</td><td>$6.40M</td></tr>
+<tr><td>Revenue Growth</td><td>Base</td><td>50%</td><td>67%</td><td>30%</td><td>23%</td></tr>
+<tr><td>Gross Margin</td><td>50%</td><td>51%</td><td>52%</td><td>53%</td><td>54%</td></tr>
+<tr><td>EBITDA</td><td>$0.16M</td><td>$0.29M</td><td>$0.56M</td><td>$0.83M</td><td>$1.15M</td></tr>
+<tr><td>EBITDA Margin</td><td>10.0%</td><td>12.1%</td><td>14.0%</td><td>16.0%</td><td>18.0%</td></tr>
+<tr><td>PAT</td><td>$0.04M</td><td>$0.10M</td><td>$0.25M</td><td>$0.42M</td><td>$0.64M</td></tr>
+<tr class="highlight"><td>PAT Margin</td><td>2.5%</td><td>4.2%</td><td>6.3%</td><td>8.1%</td><td>10.0%</td></tr>
+</tbody>
+</table>
+<div class="dyn-chart-wrap">
+<div class="dyn-chart-head">
+<span class="dyn-chart-title">Revenue, EBITDA &amp; PAT — Years 1 to 5</span>
+<div class="dyn-chart-legend">
+<span><i style="background:var(--gold-dim);"></i>Revenue</span>
+<span><i style="background:var(--dyn-accent);"></i>EBITDA</span>
+<span><i style="background:var(--gold-soft);"></i>PAT</span>
+</div>
+</div>
+<svg id="plChart" preserveaspectratio="xMidYMid meet" viewbox="0 0 720 260"></svg>
+</div>
+<div class="note"><p>All figures are fictional demonstration data, not actual or projected results of any client.</p></div>
+</div>
+</section>
+<section class="slide" data-title="Valuation &amp; Investment Ask" id="s13">
+<div class="decorative-bg" style="width:560px;height:315px;bottom:-90px; right:-110px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">13</text></svg></div>
+<div class="slide-inner reveal">
+<p class="kicker">Financial Snapshot: Valuation</p>
+<h1 class="h1" style="max-width:22ch;">A modest ask, priced from the exit back.</h1>
+<p class="lede">A fictional $1.00M equity investment illustrates the Venture Capital Method, discounting a hypothetical Year 5 exit value to present terms.</p>
+<div class="val-compare" style="grid-template-columns:1fr;">
+<div class="vcard">
+<h4>Venture Capital Method</h4>
+<div class="vrow"><span>Present Value</span><b>$13.11M</b></div>
+<div class="vrow"><span>Implied Stake</span><b>7.6%</b></div>
+</div>
+</div>
+<div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
+<div class="kpi"><div class="value">$1.00M</div><div class="label">Funding ask</div></div>
+<div class="kpi"><div class="value">$40.00M</div><div class="label">Five year exit valuation</div></div>
+<div class="kpi"><div class="value">64%</div><div class="label">Year 5 Profit ÷ Capital Invested</div></div>
+<div class="kpi"><div class="value">145%</div><div class="label">5-Year Cumulative Profit ÷ Capital</div></div>
+</div>
+<div class="note"><p>The Venture Capital Method discounts a hypothetical exit value to a present entry price. In this fictional scenario, Year 5 profit is $0.64M and cumulative profit is $1.45M, compared with a $1.00M illustrative capital amount. These are demonstration calculations only, not client figures or expected investment returns.</p></div>
+<div class="dyn-calc" data-ask="1" data-default-irr="25" data-exit="40" id="dynCalc">
+<div class="dc-head">
+<span class="dc-title">Explore the Valuation: Required Return Sensitivity</span>
+<button class="dc-reset" id="dcReset" type="button">Reset</button>
+</div>
+<div class="dc-row">
+<label for="dcIrr">Investor's required 5‑year return (IRR)<b id="dcIrrVal">25.0%</b></label>
+<input id="dcIrr" max="35" min="15" step="0.1" type="range" value="25"/>
+</div>
+<div class="dc-outputs">
+<div class="dc-out">
+<div class="dc-out-label">Implied Present Value</div>
+<div class="dc-out-value" id="dcPv">$13.11M</div>
+</div>
+<div class="dc-out">
+<div class="dc-out-label">Implied Stake for $1.00M</div>
+<div class="dc-out-value" id="dcStake">7.6%</div>
+</div>
+</div>
+<p class="dc-foot">Holds a fictional $40.00M Year 5 exit value and $1.00M funding ask fixed. Present Value = Exit Value ÷ (1 + IRR)⁵. Drag to explore illustrative sensitivity; no actual client figures are used.</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Growth &amp; Scalability" id="s14">
+<div class="decorative-bg" style="width:580px;height:326px;bottom:-95px; right:-115px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">13</text></svg></div>
+<div class="slide-inner reveal grid-2 reverse">
+<div class="col-text">
+<p class="kicker">Growth, Scalability &amp; Expansion</p>
+<h1 class="h1">A replicable format with phased expansion.</h1>
+<p class="lede">The sample illustrates a phased rollout from pilot locations to additional markets. Specific sites and commercial arrangements are withheld.</p>
+<div class="roadmap">
+<div class="rstep"><span class="rnum">01</span><h4>Pilot Market</h4><p>Launch and validate the format</p></div>
+<div class="rstep"><span class="rnum">02</span><h4>Next Market</h4><p>Evaluate retail synergies</p></div>
+<div class="rstep"><span class="rnum">03</span><h4>Regional Rollout</h4><p>Expand to selected markets</p></div>
+<div class="rstep"><span class="rnum">04</span><h4>Further Expansion</h4><p>Assess future licensing opportunities</p></div>
+</div>
+</div>
+<div class="col-media">
+<div class="frame wide"><div class="ph"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/20184687/pexels-photo-20184687.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" style="object-position:78% 68%;"/></div></div>
+<p class="frame-cap">A format built to replicate, city after city</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Why This Wins" id="s14">
+<div class="decorative-bg" style="width:600px;height:337px;bottom:-100px; left:-120px;"></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">14</text></svg></div>
+<div class="slide-inner reveal grid-2">
+<div class="col-text">
+<p class="kicker">Why This Wins</p>
+<h1 class="h1">Four advantages that are hard to replicate.</h1>
+<ul class="dashlist">
+<li><b>International luxury brand equity</b><span>Removes the challenge of building aspirational equity from zero</span></li>
+<li><b>First to market</b><span>Illustrative differentiated premium hospitality positioning</span></li>
+<li><b>Shareable design concept</b><span>Design engineered for organic reach across social media</span></li>
+<li><b>Existing brand ecosystem</b><span>Retail footprint, CRM and client base already in place</span></li>
+</ul>
+</div>
+<div class="col-media">
+<div class="frame wide"><div class="ph"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/5490921/pexels-photo-5490921.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" style="object-position:center 40%;"/></div></div>
+<p class="frame-cap">A concept designed to be seen, shared and revisited</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Investment Opportunity" id="s15">
+<div class="bg-photo"><img alt="Generic hospitality stock photograph" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE1MTMxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxM2MyOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YTQ2MyIgc3Ryb2tlLW9wYWNpdHk9Ii40IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xNzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwME02NzAgODAwVjMyMGExODAgMTgwIDAgMCAxIDM2MCAwVjgwMCIvPjxwYXRoIGQ9Ik0xOTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwME02OTUgODAwVjMyMGExNTUgMTU1IDAgMCAxIDMxMCAwVjgwMCIvPjxlbGxpcHNlIGN4PSI2MDAiIGN5PSI2NTAiIHJ4PSI0NjAiIHJ5PSI5MCIvPjwvZz48dGV4dCB4PSI2MDAiIHk9IjQxMCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNlNmQzYTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBob3NwaXRhbGl0eSBpbWFnZXJ5PC90ZXh0Pjwvc3ZnPg=='" src="https://images.pexels.com/photos/20763018/pexels-photo-20763018.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" style="object-position:center 30%;"/><div class="veil"></div></div>
+<div class="badge"><svg viewbox="0 0 64 64"><use href="#bezel"></use><text class="badge-num" x="32" y="37">15</text></svg></div>
+<div class="slide-inner reveal" style="max-width:760px;">
+<p class="kicker">The Investment Opportunity</p>
+<h1 class="h1">A scalable platform, without building brand equity from zero.</h1>
+<p class="lede">This illustrative opportunity demonstrates how a premium hospitality platform can present its positioning, diversified revenue lines and growth potential to investors.</p>
+<div class="closing-cta">
+<span class="btn-line">Sample Hospitality</span>
+<span class="tag-line">"An Experience Beyond the Ordinary."</span>
+</div>
+<p class="eyebrow-label" style="margin-top:36px;">Anonymous sample for presentation design reference only.</p>
+</div>
+</section>
+</div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const nav = document.getElementById('sideNav');
+  const headerNum = document.getElementById('headerNum');
+  const headerTitle = document.getElementById('headerTitle');
+  const progressFill = document.getElementById('progressFill');
+  const total = slides.length;
+
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.dataset.target = s.id;
+    b.title = s.dataset.title || ('Slide ' + (i+1));
+    b.addEventListener('click', () => s.scrollIntoView({behavior:'smooth'}));
+    nav.appendChild(b);
+  });
+  const dots = Array.from(nav.children);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        const idx = slides.indexOf(e.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if(dots[idx]) dots[idx].classList.add('active');
+        headerNum.textContent = String(idx+1).padStart(2,'0');
+        headerTitle.textContent = e.target.dataset.title || '';
+      }
+    });
+  }, {threshold:0.5});
+  slides.forEach(s => io.observe(s));
+
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  function updateProgress(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0,(scrollTop/docHeight)*100)) : 0;
+    progressFill.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+</script>
+<script id="dynamic-theme-script">
+(function(){
+  const root = document.documentElement;
+  const themeSwitch = document.getElementById('themeSwitch');
+  const ttLabelClassic = document.getElementById('ttLabelClassic');
+  const ttLabelDynamic = document.getElementById('ttLabelDynamic');
+  const cursorGlow = document.getElementById('dynCursorGlow');
+
+  function setTheme(mode){
+    if(mode === 'dynamic'){
+      root.setAttribute('data-theme','dynamic');
+      themeSwitch.setAttribute('aria-checked','true');
+      ttLabelClassic.classList.remove('on');
+      ttLabelDynamic.classList.add('on');
+    } else {
+      root.removeAttribute('data-theme');
+      themeSwitch.setAttribute('aria-checked','false');
+      ttLabelDynamic.classList.remove('on');
+      ttLabelClassic.classList.add('on');
+      cursorGlow.classList.remove('active');
+    }
+  }
+
+  function isInViewport(el){
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.9 && r.bottom > 0;
+  }
+
+  /* ---------- count-up numbers ---------- */
+  function animateCount(el){
+    if(el.dataset.counted) return;
+    const raw = el.textContent.trim();
+    const match = raw.match(/^([^\d\-]*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if(!match) return;
+    el.dataset.counted = '1';
+    const prefix = match[1], numStr = match[2].replace(/,/g,''), suffix = match[3];
+    const target = parseFloat(numStr);
+    if(isNaN(target)) return;
+    const decimals = (numStr.split('.')[1] || '').length;
+    const dur = 1100;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = prefix + val.toLocaleString('en-US', {minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
+      if(p < 1) requestAnimationFrame(tick); else el.textContent = raw;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function getCountTargets(container){
+    return container.querySelectorAll('.kpi .value, .vcard .vrow b, tr.highlight td:not(:first-child)');
+  }
+
+  function maybeAnimateContainer(container){
+    if(root.getAttribute('data-theme') !== 'dynamic') return;
+    getCountTargets(container).forEach(animateCount);
+  }
+
+  const countGroups = Array.from(document.querySelectorAll('.kpi-grid, .val-compare, .pl-table'));
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) maybeAnimateContainer(e.target); });
+  }, {threshold:0.4});
+  countGroups.forEach(c => countObserver.observe(c));
+
+  /* ---------- P&L chart ---------- */
+  function parsePLTable(){
+    const table = document.querySelector('.pl-table');
+    if(!table) return null;
+    const years = Array.from(table.querySelectorAll('thead th')).slice(1).map(th => th.textContent.trim());
+    const rows = {};
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      const cells = Array.from(tr.querySelectorAll('td'));
+      const label = cells[0].textContent.trim();
+      rows[label] = cells.slice(1).map(td => parseFloat(td.textContent.replace(/[^0-9.\-]/g,'')));
+    });
+    return {years, revenue: rows['Revenue'], ebitda: rows['EBITDA'], pat: rows['PAT']};
+  }
+
+  function renderPLChart(){
+    const svg = document.getElementById('plChart');
+    if(!svg || svg.dataset.rendered) return;
+    const data = parsePLTable();
+    if(!data || !data.revenue || !data.revenue.length) return;
+    svg.dataset.rendered = '1';
+
+    const W = 720, H = 260, padL = 34, padR = 10, padT = 10, padB = 28;
+    const n = data.years.length;
+    const chartW = W - padL - padR, chartH = H - padT - padB;
+    const maxVal = Math.max.apply(null, data.revenue) * 1.15;
+    const slot = chartW / n;
+    const bw = slot * 0.42;
+    const x = i => padL + slot * i + slot / 2;
+    const yScale = v => padT + chartH - (v / maxVal) * chartH;
+
+    let svgContent = '';
+    for(let g = 0; g <= 4; g++){
+      const gv = maxVal * g / 4;
+      const gy = yScale(gv);
+      svgContent += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--hair)" stroke-width="1"/>';
+      svgContent += '<text x="' + (padL - 6) + '" y="' + (gy + 3) + '" text-anchor="end" class="axis-label">' + gv.toFixed(0) + '</text>';
+    }
+
+    data.revenue.forEach((v, i) => {
+      const bx = x(i) - bw / 2;
+      const by = yScale(v);
+      const bh = (padT + chartH) - by;
+      svgContent += '<rect class="bar" data-i="' + i + '" x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="1"></rect>';
+      svgContent += '<text x="' + x(i) + '" y="' + (by - 6) + '" text-anchor="middle" class="bar-label">$' + v + 'M</text>';
+    });
+
+    data.years.forEach((yr, i) => {
+      svgContent += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" class="axis-label">' + yr + '</text>';
+    });
+
+    function linePath(arr){
+      return arr.map((v, i) => (i === 0 ? 'M' : 'L') + x(i) + ' ' + yScale(v)).join(' ');
+    }
+
+    if(data.ebitda && data.ebitda.length){
+      svgContent += '<path class="line-ebitda" d="' + linePath(data.ebitda) + '"/>';
+      data.ebitda.forEach((v, i) => {
+        svgContent += '<circle class="dot" data-series="EBITDA" data-i="' + i + '" cx="' + x(i) + '" cy="' + yScale(v) + '" r="3.2" fill="var(--dyn-accent)"></circle>';
+      });
+    }
+    if(data.pat && data.pat.length){
+      svgContent += '<path class="line-pat" d="' + linePath(data.pat) + '"/>';
+      data.pat.forEach((v, i) => {
+        svgContent += '<circle class="dot" data-series="PAT" data-i="' + i + '" cx="' + x(i) + '" cy="' + yScale(v) + '" r="3.2" fill="var(--gold-soft)"></circle>';
+      });
+    }
+
+    svg.innerHTML = svgContent;
+
+    const bars = svg.querySelectorAll('.bar');
+    bars.forEach((bar, i) => {
+      bar.style.transformBox = 'fill-box';
+      bar.style.transformOrigin = '50% 100%';
+      bar.style.transform = 'scaleY(0)';
+      bar.style.transition = 'transform .75s cubic-bezier(.2,.8,.2,1) ' + (i * 70) + 'ms, fill .3s ease';
+    });
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        bars.forEach(bar => { bar.style.transform = 'scaleY(1)'; });
+      });
+    });
+
+    const tooltip = document.getElementById('dynTooltip');
+    svg.querySelectorAll('.bar, .dot').forEach(el => {
+      el.addEventListener('mousemove', (ev) => {
+        const i = +el.dataset.i;
+        const yr = data.years[i];
+        let html = '<b>' + yr + '</b><br>Revenue: $' + data.revenue[i] + 'M';
+        if(data.ebitda) html += '<br>EBITDA: $' + data.ebitda[i] + 'M';
+        if(data.pat) html += '<br>PAT: $' + data.pat[i] + 'M';
+        tooltip.innerHTML = html;
+        tooltip.style.left = ev.clientX + 'px';
+        tooltip.style.top = ev.clientY + 'px';
+        tooltip.classList.add('show');
+      });
+      el.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+    });
+  }
+
+  /* ---------- valuation calculator ---------- */
+  const dynCalc = document.getElementById('dynCalc');
+  if(dynCalc){
+    const exit = parseFloat(dynCalc.dataset.exit);
+    const ask = parseFloat(dynCalc.dataset.ask);
+    const defaultIrr = parseFloat(dynCalc.dataset.defaultIrr);
+    const dcIrr = document.getElementById('dcIrr');
+    const dcIrrVal = document.getElementById('dcIrrVal');
+    const dcPv = document.getElementById('dcPv');
+    const dcStake = document.getElementById('dcStake');
+    const dcReset = document.getElementById('dcReset');
+
+    function updateCalc(){
+      const irr = parseFloat(dcIrr.value);
+      const pv = exit / Math.pow(1 + irr / 100, 5);
+      const stake = (ask / pv) * 100;
+      dcIrrVal.textContent = irr.toFixed(1) + '%';
+      dcPv.textContent = '$' + pv.toFixed(2) + 'M';
+      dcStake.textContent = stake.toFixed(1) + '%';
+    }
+    dcIrr.addEventListener('input', updateCalc);
+    dcReset.addEventListener('click', () => { dcIrr.value = defaultIrr; updateCalc(); });
+    updateCalc();
+  }
+
+  /* ---------- cursor spotlight ---------- */
+  const finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+  if(finePointer){
+    window.addEventListener('mousemove', (e) => {
+      if(root.getAttribute('data-theme') !== 'dynamic'){ cursorGlow.classList.remove('active'); return; }
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+      cursorGlow.classList.add('active');
+    });
+    document.addEventListener('mouseleave', () => cursorGlow.classList.remove('active'));
+  }
+
+  /* ---------- toggle wiring ---------- */
+  themeSwitch.addEventListener('click', () => {
+    const goingDynamic = root.getAttribute('data-theme') !== 'dynamic';
+    setTheme(goingDynamic ? 'dynamic' : 'classic');
+    if(goingDynamic){
+      renderPLChart();
+      countGroups.forEach(c => { if(isInViewport(c)) maybeAnimateContainer(c); });
+    }
+  });
+
+  setTheme('classic');
+})();
+</script>
+</body>
+</html>
